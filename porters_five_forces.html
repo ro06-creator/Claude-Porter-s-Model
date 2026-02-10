@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porter's Five Forces: Coffeeshop Industry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .diagram-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .force-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+        
+        .force-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .force-box.active {
+            border-color: #6b4423;
+            box-shadow: 0 8px 20px rgba(107, 68, 35, 0.3);
+        }
+        
+        .force-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .force-rating {
+            font-size: 0.9em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .high { background: #e74c3c; color: white; }
+        .moderate-high { background: #e67e22; color: white; }
+        .moderate { background: #f39c12; color: white; }
+        .low { background: #27ae60; color: white; }
+        
+        .force-preview {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .center-force {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #6b4423 0%, #8b5a3c 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .center-force .force-title {
+            color: white;
+            justify-content: center;
+            font-size: 1.3em;
+        }
+        
+        .center-force .force-preview {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .top-force, .bottom-force {
+            grid-column: 1 / -1;
+        }
+        
+        .detail-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .detail-panel.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .detail-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #6b4423;
+        }
+        
+        .detail-content h3 {
+            color: #6b4423;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .detail-content ul {
+            margin-left: 20px;
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+        
+        .detail-content li {
+            margin-bottom: 8px;
+        }
+        
+        .close-btn {
+            background: #6b4423;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: #8b5a3c;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-force, .bottom-force, .center-force {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>☕ Porter's Five Forces Analysis</h1>
+        <p class="subtitle">Coffeeshop Industry Strategic Assessment</p>
+        
+        <div class="diagram-container">
+            <div class="grid">
+                <div class="force-box top-force" data-force="threat-new">
+                    <div class="force-title">
+                        Threat of New Entrants
+                        <span class="force-rating moderate-high">MODERATE-HIGH</span>
+                    </div>
+                    <div class="force-preview">
+                        Low barriers to entry but high capital needs for competitive positioning. Click to explore factors.
+                    </div>
+                </div>
+                
+                <div class="force-box" data-force="supplier-power">
+                    <div class="force-title">
+                        Supplier Power
+                        <span class="force-rating moderate">MODERATE</span>
+                    </div>
+                    <div class="force-preview">
+                        Multiple coffee suppliers available, but specialty beans create some dependence.
+                    </div>
+                </div>
+                
+                <div class="force-box" data-force="buyer-power">
+                    <div class="force-title">
+                        Buyer Power
+                        <span class="force-rating high">HIGH</span>
+                    </div>
+                    <div class="force-preview">
+                        Low switching costs and abundant alternatives give customers significant leverage.
+                    </div>
+                </div>
+                
+                <div class="force-box center-force" data-force="rivalry">
+                    <div class="force-title">
+                        ⚔️ COMPETITIVE RIVALRY
+                        <span class="force-rating high">HIGH</span>
+                    </div>
+                    <div class="force-preview">
+                        Intense competition among numerous players in a saturated market
+                    </div>
+                </div>
+                
+                <div class="force-box bottom-force" data-force="substitutes">
+                    <div class="force-title">
+                        Threat of Substitutes
+                        <span class="force-rating moderate-high">MODERATE-HIGH</span>
+                    </div>
+                    <div class="force-preview">
+                        Many alternatives exist from home brewing to convenience stores and energy drinks.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="detail-panel" class="detail-panel">
+            <div id="detail-content"></div>
+            <button class="close-btn" onclick="closeDetail()">Close</button>
+        </div>
+    </div>
+    
+    <script>
+        const forceDetails = {
+            'threat-new': {
+                title: 'Threat of New Entrants: MODERATE-HIGH',
+                content: `
+                    <h3>Factors Increasing Threat:</h3>
+                    <ul>
+                        <li><strong>Low technical barriers:</strong> No specialized technology or proprietary knowledge required to start</li>
+                        <li><strong>Fragmented market:</strong> No single player dominates, leaving room for newcomers</li>
+                        <li><strong>Growing market:</strong> Increasing global coffee consumption creates opportunities</li>
+                        <li><strong>Multiple formats possible:</strong> Can enter via kiosk, food truck, small cafe, or full-service shop</li>
+                        <li><strong>Social trends:</strong> Coffee culture and remote work trends fuel demand</li>
+                    </ul>
+                    
+                    <h3>Factors Reducing Threat:</h3>
+                    <ul>
+                        <li><strong>Capital intensity:</strong> Prime locations require significant investment ($200k-$500k+ for independent shops)</li>
+                        <li><strong>Brand loyalty:</strong> Established chains like Starbucks have strong customer bases</li>
+                        <li><strong>Economies of scale:</strong> Large chains benefit from bulk purchasing and operational efficiency</li>
+                        <li><strong>Location scarcity:</strong> Best high-traffic locations are often already occupied</li>
+                        <li><strong>Saturation in urban areas:</strong> Many markets already have high coffeeshop density</li>
+                    </ul>
+                    
+                    <h3>Strategic Implications:</h3>
+                    <ul>
+                        <li>Established players should focus on differentiation and customer loyalty programs</li>
+                        <li>New entrants often succeed by targeting underserved niches or neighborhoods</li>
+                        <li>Experience and atmosphere become key competitive advantages</li>
+                    </ul>
+                `
+            },
+            'supplier-power': {
+                title: 'Supplier Power: MODERATE',
+                content: `
+                    <h3>Factors Increasing Power:</h3>
+                    <ul>
+                        <li><strong>Specialty coffee demand:</strong> High-end shops dependent on specific bean origins and quality</li>
+                        <li><strong>Quality differentiation:</strong> Premium suppliers can charge more for superior beans</li>
+                        <li><strong>Direct trade relationships:</strong> Some roasters have exclusive farm partnerships</li>
+                        <li><strong>Certification importance:</strong> Fair Trade, Organic, and Rainforest Alliance certifications add supplier value</li>
+                        <li><strong>Climate vulnerability:</strong> Coffee growing regions face climate risks, potentially reducing supply</li>
+                    </ul>
+                    
+                    <h3>Factors Reducing Power:</h3>
+                    <ul>
+                        <li><strong>Numerous suppliers:</strong> Many coffee bean producers and roasters globally</li>
+                        <li><strong>Commodity nature:</strong> Standard coffee is widely available at competitive prices</li>
+                        <li><strong>Switching costs low:</strong> Shops can change suppliers relatively easily for non-specialty beans</li>
+                        <li><strong>Large chains' leverage:</strong> Major players like Starbucks can negotiate favorable terms due to volume</li>
+                        <li><strong>Vertical integration:</strong> Some chains own roasting facilities or direct farm relationships</li>
+                    </ul>
+                    
+                    <h3>Strategic Implications:</h3>
+                    <ul>
+                        <li>Differentiated shops should cultivate strong supplier relationships</li>
+                        <li>Larger chains can leverage buying power for cost advantages</li>
+                        <li>Direct trade and transparency becoming marketing differentiators</li>
+                    </ul>
+                `
+            },
+            'buyer-power': {
+                title: 'Buyer Power: HIGH',
+                content: `
+                    <h3>Factors Increasing Power:</h3>
+                    <ul>
+                        <li><strong>Zero switching costs:</strong> Customers can easily visit different coffeeshops</li>
+                        <li><strong>Abundant alternatives:</strong> Multiple coffeeshops often within walking distance in urban areas</li>
+                        <li><strong>Price sensitivity:</strong> Many customers view coffee as a discretionary purchase</li>
+                        <li><strong>Information access:</strong> Reviews, social media, and apps make comparison easy</li>
+                        <li><strong>Low differentiation perception:</strong> Many consumers see coffee as relatively commoditized</li>
+                        <li><strong>Home brewing option:</strong> Customers can make coffee themselves for much less</li>
+                    </ul>
+                    
+                    <h3>Factors Reducing Power:</h3>
+                    <ul>
+                        <li><strong>Habit formation:</strong> Daily coffee routines create sticky customer behavior</li>
+                        <li><strong>Loyalty programs:</strong> Rewards systems encourage repeat visits</li>
+                        <li><strong>Experience value:</strong> Atmosphere and convenience not easily replicated</li>
+                        <li><strong>Brand affinity:</strong> Some customers strongly prefer specific brands or local shops</li>
+                        <li><strong>Convenience premium:</strong> Willingness to pay for location and speed</li>
+                    </ul>
+                    
+                    <h3>Strategic Implications:</h3>
+                    <ul>
+                        <li>Customer experience and service quality are critical differentiators</li>
+                        <li>Loyalty programs essential for retention</li>
+                        <li>Unique atmosphere, quality, or convenience needed to justify premium pricing</li>
+                        <li>Community engagement and local connection can reduce price sensitivity</li>
+                    </ul>
+                `
+            },
+            'rivalry': {
+                title: 'Competitive Rivalry: HIGH',
+                content: `
+                    <h3>Factors Intensifying Rivalry:</h3>
+                    <ul>
+                        <li><strong>Market saturation:</strong> High density of coffeeshops in most urban and suburban areas</li>
+                        <li><strong>Numerous competitors:</strong> Mix of large chains (Starbucks, Dunkin'), regional chains, and independents</li>
+                        <li><strong>Slow industry growth:</strong> Mature market in many developed countries</li>
+                        <li><strong>High fixed costs:</strong> Rent, equipment, and labor create pressure to maintain volume</li>
+                        <li><strong>Low product differentiation:</strong> Core product (coffee) is similar across many competitors</li>
+                        <li><strong>Exit barriers:</strong> Lease commitments and specialized equipment make exit costly</li>
+                        <li><strong>Competitive advertising:</strong> Constant marketing and promotional activity</li>
+                    </ul>
+                    
+                    <h3>Competitive Battlegrounds:</h3>
+                    <ul>
+                        <li><strong>Location:</strong> Premium real estate in high-traffic areas</li>
+                        <li><strong>Price:</strong> Value menus and promotions to attract price-conscious customers</li>
+                        <li><strong>Quality:</strong> Specialty coffee and artisanal preparation methods</li>
+                        <li><strong>Convenience:</strong> Mobile ordering, drive-thrus, delivery partnerships</li>
+                        <li><strong>Atmosphere:</strong> Ambiance, WiFi, seating for remote workers</li>
+                        <li><strong>Brand identity:</strong> Lifestyle positioning and community connection</li>
+                    </ul>
+                    
+                    <h3>Strategic Implications:</h3>
+                    <ul>
+                        <li>Clear differentiation strategy essential for survival</li>
+                        <li>Independent shops must compete on experience, quality, or local community ties</li>
+                        <li>Chains compete on convenience, consistency, and loyalty programs</li>
+                        <li>Innovation in products and service delivery creates temporary advantages</li>
+                        <li>Profit margins often compressed due to intense competition</li>
+                    </ul>
+                `
+            },
+            'substitutes': {
+                title: 'Threat of Substitutes: MODERATE-HIGH',
+                content: `
+                    <h3>Major Substitute Products:</h3>
+                    <ul>
+                        <li><strong>Home brewing:</strong> Most accessible and cost-effective substitute (single-serve machines, French press, drip)</li>
+                        <li><strong>Workplace coffee:</strong> Free or subsidized coffee at offices</li>
+                        <li><strong>Convenience stores:</strong> Quick, cheap coffee from 7-Eleven, Wawa, Sheetz, etc.</li>
+                        <li><strong>Fast food chains:</strong> McDonald's, Burger King offering budget-friendly coffee</li>
+                        <li><strong>Energy drinks:</strong> Red Bull, Monster as caffeine alternatives</li>
+                        <li><strong>Tea:</strong> Growing specialty tea market</li>
+                        <li><strong>Ready-to-drink coffee:</strong> Bottled cold brew and canned coffee beverages</li>
+                    </ul>
+                    
+                    <h3>Factors Increasing Substitute Threat:</h3>
+                    <ul>
+                        <li><strong>Cost differential:</strong> Home brewing costs $0.25-0.50 per cup vs. $3-6 at coffeeshops</li>
+                        <li><strong>Quality improvements:</strong> Home equipment (Keurig, Nespresso) producing café-quality coffee</li>
+                        <li><strong>Convenience growth:</strong> Pod systems make home brewing effortless</li>
+                        <li><strong>Economic pressures:</strong> Inflation drives consumers toward cheaper alternatives</li>
+                        <li><strong>Remote work:</strong> More people working from home = more home brewing</li>
+                    </ul>
+                    
+                    <h3>Factors Reducing Substitute Threat:</h3>
+                    <ul>
+                        <li><strong>Experience factor:</strong> Coffeeshops offer social space and atmosphere</li>
+                        <li><strong>Convenience for on-the-go:</strong> Drive-thrus and mobile ordering retain busy customers</li>
+                        <li><strong>Variety and expertise:</strong> Specialty drinks and barista craft hard to replicate</li>
+                        <li><strong>Social aspect:</strong> Meeting place and "third space" value</li>
+                        <li><strong>Habit and routine:</strong> Daily coffeeshop visit becomes lifestyle choice</li>
+                    </ul>
+                    
+                    <h3>Strategic Implications:</h3>
+                    <ul>
+                        <li>Focus on experience and convenience that substitutes can't replicate</li>
+                        <li>Subscription and loyalty programs to lock in regular customers</li>
+                        <li>Product innovation beyond basic coffee to create unique value</li>
+                        <li>Emphasize quality, craft, and expertise as differentiators</li>
+                    </ul>
+                `
+            }
+        };
+        
+        document.querySelectorAll('.force-box').forEach(box => {
+            box.addEventListener('click', function() {
+                const force = this.dataset.force;
+                showDetail(force);
+                
+                // Update active state
+                document.querySelectorAll('.force-box').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        function showDetail(force) {
+            const panel = document.getElementById('detail-panel');
+            const content = document.getElementById('detail-content');
+            const details = forceDetails[force];
+            
+            content.innerHTML = `
+                <div class="detail-title">${details.title}</div>
+                <div class="detail-content">${details.content}</div>
+            `;
+            
+            panel.classList.add('active');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function closeDetail() {
+            document.getElementById('detail-panel').classList.remove('active');
+            document.querySelectorAll('.force-box').forEach(b => b.classList.remove('active'));
+        }
+    </script>
+</body>
+</html>
